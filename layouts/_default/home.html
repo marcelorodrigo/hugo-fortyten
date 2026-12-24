@@ -1,35 +1,134 @@
 {{ define "main" }}
-  {{ if or .Params.title .Content .Params.image }}
-   <div id="home-banner" class="rounded-lg shadow py-10 px-6 bg-linear-to-r from-amber-200 to-orange-200 dark:from-sky-950 dark:to-sky-900">
-     <div class="container mx-auto p-4 flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-8">
-       <div class="flex-1 prose">
-         {{ with .Params.title }}<h2 class=" font-bold text-gray-900 dark:text-gray-100">{{ . }}</h2>{{ end }}
-         {{ with .Content }}<div class="text-gray-700 dark:text-gray-300 mt-4 prose dark:prose-invert">{{ . }}</div>{{ end }}
-      </div>
-      {{ with .Params.image }}
-      <div class="flex-1 flex justify-center items-center">
-        <img src="{{ . }}" alt="{{ $.Params.title }}" class="rounded w-full max-w-xs md:max-w-sm aspect-4/3 object-cover shadow-xl">
-      </div>
+  {{- $home := . -}}
+  {{- $postItems := slice -}}
+  {{- $limit := site.Params.postsPerPage | default 6 -}}
+  {{- range first $limit site.RegularPages.ByDate.Reverse -}}
+    {{- $excerpt := .Description | default (.Summary | plainify | strings.TrimSpace | truncate 140) -}}
+    {{- $postItems = $postItems | append (dict
+        "url" .RelPermalink
+        "title" .LinkTitle
+        "desc" $excerpt
+        "date" (.Date | time.Format ":date_medium")
+        "dateMachine" (.Date.Format "2006-01-02")
+        "readingTime" .ReadingTime) -}}
+  {{- end -}}
+
+  {{- $tagItems := slice -}}
+  {{- range first 8 site.Taxonomies.tags.ByCount -}}
+    {{- $tagItems = $tagItems | append (dict "name" .Page.LinkTitle "url" .Page.RelPermalink "count" .Count) -}}
+  {{- end -}}
+
+  {{- $menu := where site.Menus.main "Identifier" "!=" "" -}}
+  {{- $menu = where $menu "Parent" "" -}}
+  {{- $menu = where $menu "URL" "not in" (slice "/" "#" "") -}}
+  {{- $primary := false -}}
+  {{- range $menu -}}
+    {{- if and (not $primary) (not (strings.HasPrefix .URL "http://")) (not (strings.HasPrefix .URL "https://")) -}}
+      {{- $primary = dict "name" .Name "url" .URL -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $title := $home.Title | default site.Title -}}
+  {{- $desc := $home.Description | default site.Params.description -}}
+  {{- $image := $home.Params.image | default "" -}}
+  {{- $gradient := "bg-linear-to-r from-orange-600 via-rose-600 to-amber-600 bg-clip-text text-transparent dark:from-sky-400 dark:via-cyan-300 dark:to-indigo-400" -}}
+  {{- $words := split $title " " -}}
+  {{- $lastWord := index $words (sub (len $words) 1) -}}
+  {{- $prefix := strings.TrimSpace (delimit (first (sub (len $words) 1) $words) " ") -}}
+  {{- $heroTitle := printf `%s <span class="%s">%s</span>` $prefix $gradient $lastWord | safeHTML -}}
+  {{- $hasSidebar := or $image $tagItems -}}
+
+  <section class="py-6 sm:py-10">
+    <div class="relative overflow-hidden border-b border-orange-100 pb-10 dark:border-sky-900">
+      <p aria-hidden="true" class="pointer-events-none absolute -top-8 right-0 hidden select-none text-8xl font-black tracking-tighter text-orange-500/5 lg:block dark:text-sky-400/5">{{ site.Title }}</p>
+
+      {{ with $desc }}
+        <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-orange-700 dark:text-sky-400">
+          <span class="h-px w-8 bg-orange-400 dark:bg-sky-500" aria-hidden="true"></span>
+          {{ . }}
+        </p>
       {{ end }}
+
+      <h1 class="mt-5 max-w-4xl text-5xl font-black leading-[0.95] tracking-tighter text-gray-900 sm:text-6xl lg:text-7xl xl:text-8xl dark:text-gray-50">{{ $heroTitle }}</h1>
+
+      <div class="mt-8 grid items-end gap-8 md:grid-cols-[1.25fr_0.75fr]">
+        <div class="max-w-2xl text-lg leading-relaxed text-gray-600 sm:text-xl dark:text-gray-300">
+          {{ $home.Content }}
+        </div>
+
+        <div class="flex flex-col gap-3 md:items-end">
+          <div class="flex flex-wrap gap-3">
+            {{ with $primary }}
+              <a href="{{ .url }}" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-700 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-orange-700/20 transition hover:bg-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 dark:bg-sky-500 dark:text-sky-950 dark:shadow-sky-500/20 dark:hover:bg-sky-400 dark:focus-visible:ring-sky-400 dark:focus-visible:ring-offset-gray-900">
+                {{ .name }}
+                <ion-icon name="arrow-forward-outline" class="text-base" aria-hidden="true"></ion-icon>
+              </a>
+            {{ end }}
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-  {{ end }}
-  <section class="container mx-auto mt-12 grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-  {{ range site.RegularPages }}
-    <article class="relative bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 transition ease-in-out delay-150 duration-300 border-l-4 border-orange-300 dark:border-sky-800 hover:-translate-y-1 hover:scale-105 hover:bg-orange-50 dark:hover:bg-sky-900 hover:border-l-4 hover:border-orange-500 dark:hover:border-sky-600">
-      <a href="{{ .RelPermalink }}" class="absolute inset-0 z-10" aria-hidden="true" tabindex="-1"></a>
-      <time class="text-sm text-orange-400 dark:text-sky-300" datetime="{{ .Date | time.Format "" }}">{{ .Date | time.Format ":date_medium" }}</time>
-      <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mt-2 relative z-20">
-        <a href="{{ .RelPermalink }}" class="hover:text-orange-600 dark:hover:text-sky-400 transition">{{ .LinkTitle }}</a>
-      </h3>
-      <p class="text-gray-700 dark:text-gray-300 mt-2 text-lg">
-        {{ if isset .Params "description" | and (ne .Params.description "") -}}
-          {{ .Description | markdownify }}
-        {{- else -}}
-          {{ .Summary | strings.Truncate 120 }}
-        {{- end }}
-      </p>
-    </article>
-  {{ end }}
+
+    {{ if or $postItems $hasSidebar }}
+      <div class="mt-10 grid gap-10 {{ if $hasSidebar }}lg:grid-cols-[1fr_300px]{{ end }}">
+        {{ if $postItems }}
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-[0.25em] text-orange-700 dark:text-sky-400">Latest writing</h2>
+            <div class="mt-4 border-y border-orange-100 dark:border-sky-900">
+              {{ range $i, $post := $postItems }}
+                <article class="group relative border-b border-orange-100 last:border-b-0 dark:border-sky-900">
+                  <a href="{{ $post.url }}" class="grid grid-cols-[2rem_1fr_auto] items-baseline gap-4 rounded-sm py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-600 sm:grid-cols-[2.5rem_1fr_auto] sm:gap-6 dark:focus-visible:ring-sky-400">
+                    <span class="font-mono text-xs font-semibold text-orange-700 dark:text-sky-400">{{ printf "%02d" (add $i 1) }}</span>
+                    <span>
+                      <span class="block text-xl font-bold leading-snug tracking-tight text-gray-900 transition group-hover:text-orange-700 sm:text-2xl dark:text-gray-100 dark:group-hover:text-sky-400">{{ $post.title }}</span>
+                      {{ with $post.desc }}
+                        <span class="mt-1 block max-w-xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">{{ . }}</span>
+                      {{ end }}
+                      <span class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-gray-500 dark:text-gray-400">
+                        <time datetime="{{ $post.dateMachine }}">{{ $post.date }}</time>
+                        {{ if gt $post.readingTime 0 }}
+                          <span aria-hidden="true">·</span>
+                          <span>{{ $post.readingTime }} min read</span>
+                        {{ end }}
+                      </span>
+                    </span>
+                    <span class="flex size-9 items-center justify-center rounded-full ring-1 ring-gray-200 transition group-hover:bg-orange-700 group-hover:text-white group-hover:ring-orange-700 dark:ring-white/10 dark:group-hover:bg-sky-500 dark:group-hover:text-sky-950 dark:group-hover:ring-sky-500" aria-hidden="true">
+                      <ion-icon name="arrow-forward-outline" class="text-base transition group-hover:-rotate-45"></ion-icon>
+                    </span>
+                  </a>
+                </article>
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+
+        {{ if $hasSidebar }}
+          <aside class="flex flex-col gap-6">
+            {{ with $image }}
+              <div class="relative overflow-hidden rounded-xl ring-1 ring-gray-900/5 dark:ring-white/10">
+                <img src="{{ . }}" alt="{{ $title }}" class="aspect-4/3 w-full object-cover grayscale transition duration-500 hover:grayscale-0" loading="lazy">
+              </div>
+            {{ end }}
+
+            {{ with $tagItems }}
+              <div class="rounded-xl bg-orange-50/70 p-5 ring-1 ring-orange-100 dark:bg-sky-950/50 dark:ring-sky-900">
+                <h2 class="text-xs font-bold uppercase tracking-[0.25em] text-orange-700 dark:text-sky-400">Browse by topic</h2>
+                <ul class="mt-4 flex flex-wrap gap-2">
+                  {{ range first 8 . }}
+                    <li>
+                      <a href="{{ .url }}" class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-gray-800 ring-1 ring-orange-200/70 transition hover:bg-orange-700 hover:text-white hover:ring-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 dark:bg-white/5 dark:text-gray-100 dark:ring-sky-800 dark:hover:bg-sky-500 dark:hover:text-sky-950 dark:hover:ring-sky-500 dark:focus-visible:ring-sky-400">
+                        {{ .name }}
+                        <span class="text-[10px] font-medium opacity-60">{{ .count }}</span>
+                      </a>
+                    </li>
+                  {{ end }}
+                </ul>
+              </div>
+            {{ end }}
+          </aside>
+        {{ end }}
+      </div>
+    {{ end }}
   </section>
 {{ end }}

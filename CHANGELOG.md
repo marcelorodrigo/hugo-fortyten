@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### What's Changed
+
+* feat(home): redesign homepage with editorial hero, gradient title, article list, topic sidebar, and menu-driven CTA
+* feat(home): honour `site.Params.postsPerPage` (default 6) and list pages newest-first
+* fix(home): add visible keyboard focus styling to article rows
+* fix(home): improve light-mode contrast for CTA, accents, and tag hover states
+* chore(assets): refresh README screenshots (`images/screenshot.jpg`, `images/tn.jpg`) for the new homepage
+
 ## v3.1.1 - 2026-11-08
 
 ### What's Changed
