@@ -3,7 +3,10 @@
   {{- $postItems := slice -}}
   {{- $limit := site.Params.postsPerPage | default 6 -}}
   {{- range first $limit site.RegularPages.ByDate.Reverse -}}
-    {{- $excerpt := .Description | default (.Summary | plainify | strings.TrimSpace | truncate 140) -}}
+    {{- $excerpt := .Description | markdownify | plainify | strings.TrimSpace | truncate 140 -}}
+    {{- if not $excerpt -}}
+      {{- $excerpt = .Summary | plainify | strings.TrimSpace | truncate 140 -}}
+    {{- end -}}
     {{- $postItems = $postItems | append (dict
         "url" .RelPermalink
         "title" .LinkTitle
@@ -18,12 +21,12 @@
     {{- $tagItems = $tagItems | append (dict "name" .Page.LinkTitle "url" .Page.RelPermalink "count" .Count) -}}
   {{- end -}}
 
-  {{- $menu := where site.Menus.main "Identifier" "!=" "" -}}
-  {{- $menu = where $menu "Parent" "" -}}
+  {{- $menu := where site.Menus.main "Parent" "" -}}
   {{- $menu = where $menu "URL" "not in" (slice "/" "#" "") -}}
   {{- $primary := false -}}
   {{- range $menu -}}
-    {{- if and (not $primary) (not (strings.HasPrefix .URL "http://")) (not (strings.HasPrefix .URL "https://")) -}}
+    {{- $u := urls.Parse (strings.TrimSpace .URL) -}}
+    {{- if and (not $primary) (eq $u.Scheme "") (eq $u.Host "") -}}
       {{- $primary = dict "name" .Name "url" .URL -}}
       {{- break -}}
     {{- end -}}
@@ -53,7 +56,7 @@
       <h1 class="mt-5 max-w-4xl text-5xl font-black leading-[0.95] tracking-tighter text-gray-900 sm:text-6xl lg:text-7xl xl:text-8xl dark:text-gray-50">{{ $heroTitle }}</h1>
 
       <div class="mt-8 grid items-end gap-8 md:grid-cols-[1.25fr_0.75fr]">
-        <div class="max-w-2xl text-lg leading-relaxed text-gray-600 sm:text-xl dark:text-gray-300">
+        <div class="prose max-w-2xl text-lg leading-relaxed text-gray-600 sm:text-xl dark:prose-invert dark:text-gray-300">
           {{ $home.Content }}
         </div>
 
