@@ -17,8 +17,10 @@
   {{- end -}}
 
   {{- $tagItems := slice -}}
-  {{- range first 8 site.Taxonomies.tags.ByCount -}}
-    {{- $tagItems = $tagItems | append (dict "name" .Page.LinkTitle "url" .Page.RelPermalink "count" .Count) -}}
+  {{- with site.Taxonomies.tags -}}
+    {{- range first 8 .ByCount -}}
+      {{- $tagItems = $tagItems | append (dict "name" .Page.LinkTitle "url" .Page.RelPermalink "count" .Count) -}}
+    {{- end -}}
   {{- end -}}
 
   {{- $menu := where site.Menus.main "Parent" "" -}}
