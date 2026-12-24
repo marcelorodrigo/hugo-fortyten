@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v4.0.0 - 2026-12-24
+
+### What's Changed
+
+* chore(deps-dev): Bump @tailwindcss/cli from 4.3.4 to 4.3.5 by @dependabot\[bot\] in https://github.com/marcelorodrigo/hugo-fortyten/pull/42
+* chore(deps-dev): Bump tailwindcss from 4.3.4 to 4.3.5 by @dependabot\[bot\] in https://github.com/marcelorodrigo/hugo-fortyten/pull/43
+* chore(deps): refresh package-lock.json by @marcelorodrigo in https://github.com/marcelorodrigo/hugo-fortyten/pull/44
+* !feat(home): redesign homepage with editorial layout by @marcelorodrigo in https://github.com/marcelorodrigo/hugo-fortyten/pull/45
+
+**Full Changelog**: https://github.com/marcelorodrigo/hugo-fortyten/compare/v3.1.1...v4.0.0
+
 ## Unreleased
 
 ### What's Changed
@@ -21,9 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This release is about dependencies bump and security updates.
 
-* chore(deps-dev): Bump tailwindcss from 4.3.3 to 4.3.4 by @dependabot[bot] in https://github.com/marcelorodrigo/hugo-fortyten/pull/40
-* chore(deps-dev): Bump source-map-js from 1.2.1 to 1.2.2 by @dependabot[bot] in https://github.com/marcelorodrigo/hugo-fortyten/pull/39
-* chore(deps-dev): Bump @tailwindcss/cli from 4.3.3 to 4.3.4 by @dependabot[bot] in https://github.com/marcelorodrigo/hugo-fortyten/pull/41
+* chore(deps-dev): Bump tailwindcss from 4.3.3 to 4.3.4 by @dependabot\[bot\] in https://github.com/marcelorodrigo/hugo-fortyten/pull/40
+* chore(deps-dev): Bump source-map-js from 1.2.1 to 1.2.2 by @dependabot\[bot\] in https://github.com/marcelorodrigo/hugo-fortyten/pull/39
+* chore(deps-dev): Bump @tailwindcss/cli from 4.3.3 to 4.3.4 by @dependabot\[bot\] in https://github.com/marcelorodrigo/hugo-fortyten/pull/41
 
 **Full Changelog**: https://github.com/marcelorodrigo/hugo-fortyten/compare/v3.1.0...v3.1.1
 
@@ -33,9 +44,9 @@ This release is about dependencies bump and security updates.
 
 * feat(themes): replace dark mode palette from orange to sky by @marcelorodrigo in https://github.com/marcelorodrigo/hugo-fortyten/pull/38
 * docs: add tailwindcss security policy to setup guide by @marcelorodrigo in https://github.com/marcelorodrigo/hugo-fortyten/pull/37
-* chore(deps-dev): Bump @tailwindcss/cli from 4.3.0 to 4.3.1 by @dependabot[bot] in https://github.com/marcelorodrigo/hugo-fortyten/pull/32
-* chore(deps-dev): Bump @tailwindcss/cli from 4.3.1 to 4.3.2 by @dependabot[bot] in https://github.com/marcelorodrigo/hugo-fortyten/pull/34
-* chore(deps-dev): Bump @tailwindcss/cli from 4.3.2 to 4.3.3 by @dependabot[bot] in https://github.com/marcelorodrigo/hugo-fortyten/pull/36
+* chore(deps-dev): Bump @tailwindcss/cli from 4.3.0 to 4.3.1 by @dependabot\[bot\] in https://github.com/marcelorodrigo/hugo-fortyten/pull/32
+* chore(deps-dev): Bump @tailwindcss/cli from 4.3.1 to 4.3.2 by @dependabot\[bot\] in https://github.com/marcelorodrigo/hugo-fortyten/pull/34
+* chore(deps-dev): Bump @tailwindcss/cli from 4.3.2 to 4.3.3 by @dependabot\[bot\] in https://github.com/marcelorodrigo/hugo-fortyten/pull/36
 
 **Full Changelog**: https://github.com/marcelorodrigo/hugo-fortyten/compare/v3.0.1...v3.1.0
 
@@ -64,7 +75,7 @@ This release is about dependencies bump and security updates.
 
 ### Chores
 
-* chore(deps-dev): Bump picomatch from 4.0.3 to 4.0.4 by @dependabot[bot] in https://github.com/marcelorodrigo/hugo-fortyten/pull/19
+* chore(deps-dev): Bump picomatch from 4.0.3 to 4.0.4 by @dependabot\[bot\] in https://github.com/marcelorodrigo/hugo-fortyten/pull/19
   
 * chore(ci): Add node_modules/.bin to PATH for Hugo TailwindCSS build by @marcelorodrigo in https://github.com/marcelorodrigo/hugo-fortyten/pull/22
   
@@ -84,7 +95,7 @@ This release is about dependencies bump and security updates.
 
 **Full Changelog**: https://github.com/marcelorodrigo/hugo-fortyten/compare/v1.0.0...v2.0.0
 
-## [1.0.0] - 2026-01-01
+## \[1.0.0\] - 2026-01-01
 
 ### Added
 
