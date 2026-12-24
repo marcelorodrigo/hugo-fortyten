@@ -23,7 +23,7 @@
     {{- end -}}
   {{- end -}}
 
-  {{- $menu := where site.Menus.main "Parent" "" -}}
+  {{- $menu := where (site.Menus.main | default slice) "Parent" "" -}}
   {{- $menu = where $menu "URL" "not in" (slice "/" "#" "") -}}
   {{- $primary := false -}}
   {{- range $menu -}}
